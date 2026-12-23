@@ -1,0 +1,10 @@
+artifacts*/
+.env*
+*.npz
+*.pt
+*.csv
+__pycache__/
+.venv/
+.ruff_cache/
+data/
+*.log
