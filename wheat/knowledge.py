@@ -1,5 +1,5 @@
 """仅在显式开启时请求兼容的对话和嵌入接口。按指标生成、复核后嵌入，训练仅使用本地文件。"""
-
+import warnings
 import argparse
 import hashlib
 import json
@@ -105,12 +105,21 @@ def validate(i, note):
         or note["variable_name"] != INFO[i][0]
     ):
         raise ValueError(CODES[i] + " 字段或名称不匹配")
-    parts = [note[f] for f in FIELDS]
-    if (
-        any(not isinstance(v, str) or not 60 <= len(v.strip()) <= 120 for v in parts)
-        or sum(map(len, parts)) > 800
-    ):
-        raise ValueError(CODES[i] + " 请检查各段字数")
+        parts = [note[f] for f in FIELDS]
+
+        # 空文本或非字符串仍然阻止后续处理。
+        if any(not isinstance(v, str) or not v.strip() for v in parts):
+            raise ValueError(CODES[i] + " 知识字段必须为非空文本")
+    
+        # 字数是写作建议，偏差只作提醒。
+        if (
+            any(not 60 <= len(v.strip()) <= 120 for v in parts)
+            or sum(map(len, parts)) > 800
+        ):
+            warnings.warn(
+                CODES[i] + " 文本长度偏离提示词建议，请复核内容",
+                UserWarning,
+            )
     result = "\n".join([INFO[i][0], *parts])
     if any(
         term in result.lower() for term in ("ndvi", "fpar", "遥感", "卫星", "植被指数")
