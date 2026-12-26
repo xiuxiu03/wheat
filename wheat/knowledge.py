@@ -11,13 +11,13 @@ import numpy as np
 
 from .prepare import NAMES
 
-
+# sk-ws-H.XXPDRDI.GkXI.MEYCIQDhqpj91VwKeOVwOOchL5Gk9WZe85oCczM4z3gDUsqjAQIhALicwlxsYp8HhXqQNgMLRlE1_7o6A_6uqXO0TNThoUdW
 def request(endpoint, body):
-    base = os.environ["https://llm-yah8ow0vqcpyusk2.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"].rstrip("/")
+    base = os.environ["WHEAT_API_BASE"].rstrip("/")
     if not base.startswith("https://"):
         raise ValueError("请使用 HTTPS 服务地址")
     headers = {
-        "Authorization": "Bearer " + os.environ["sk-ws-H.XXPDRDI.GkXI.MEYCIQDhqpj91VwKeOVwOOchL5Gk9WZe85oCczM4z3gDUsqjAQIhALicwlxsYp8HhXqQNgMLRlE1_7o6A_6uqXO0TNThoUdW"],
+        "Authorization": "Bearer " + os.environ["WHEAT_API_KEY"],
         "Content-Type": "application/json",
     }
     req = urllib.request.Request(
