@@ -127,11 +127,21 @@ class Contract(unittest.TestCase):
 
         def mock(endpoint, body):
             if endpoint == "embeddings":
-                return {
-                    "data": [
-                        dict(index=i, embedding=v.tolist())
-                        for i, v in reversed(list(enumerate(np.eye(13))))
-                    ]
+                rows = []
+                for index, text in enumerate(body["input"]):
+                    variable_index = next(
+                        j
+                        for j, row in enumerate(INFO)
+                        if text.startswith(row[0] + "\n")
+                    )
+
+                    rows.append({
+                        "index": index,
+                        "embedding": np.eye(13)[variable_index].tolist(),
+                    })
+
+                # 故意打乱返回顺序，验证程序能够正确排序。
+                return {"data": list(reversed(rows))}
                 }
             i = next(
                 i
