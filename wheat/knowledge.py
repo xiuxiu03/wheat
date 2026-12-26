@@ -133,7 +133,7 @@ def build(root, stage):
         path = folder / (code + ".json")
         if stage == "generate" and not path.exists():
             body = dict(
-                model=os.environ["qwen-plus"],
+                model=os.environ["WHEAT_CHAT_MODEL"],
                 messages=messages(i),
                 temperature=0,
                 enable_thinking=False,
@@ -153,7 +153,7 @@ def build(root, stage):
             texts.append(validate(i, entry["note"]))
     print(folder)
     if stage == "embed":
-        model = os.environ["text-embedding-v4"]
+        model = os.environ["WHEAT_EMBED_MODEL"]
         embeddings = []
         for start in range(0, len(texts), 10):
             batch = texts[start : start + 10]
