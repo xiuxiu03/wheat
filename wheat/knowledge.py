@@ -136,6 +136,7 @@ def build(root, stage):
                 model=os.environ["qwen-plus"],
                 messages=messages(i),
                 temperature=0,
+                enable_thinking=False,
                 response_format={"type": "json_object"},
             )
             note = json.loads(
@@ -153,13 +154,27 @@ def build(root, stage):
     print(folder)
     if stage == "embed":
         model = os.environ["text-embedding-v4"]
-        rows = sorted(
-            request("embeddings", dict(model=model, input=texts))["data"],
-            key=lambda r: r["index"],
-        )
-        if [r["index"] for r in rows] != list(range(len(CODES))):
-            raise ValueError("嵌入响应缺失或重复")
-        matrix = normalize([r["embedding"] for r in rows])
+        embeddings = []
+        for start in range(0, len(texts), 10):
+            batch = texts[start : start + 10]
+            response = request(
+                "embeddings",
+                dict(
+                    model=model,
+                    input=batch,
+                    encoding_format="float",
+                ),
+            )
+            # 每批响应的 index 都从 0 开始。
+            rows = sorted(response["data"], key=lambda r: r["index"])
+            # 检查该批是否遗漏或重复。
+            if [r["index"] for r in rows] != list(range(len(batch))):
+                raise ValueError(
+                    f"第 {start // 10 + 1} 批嵌入响应缺失或重复"
+                )
+            # 先批内排序，再按批次追加，保持原指标顺序。
+            embeddings.extend(r["embedding"] for r in rows)
+        matrix = normalize(embeddings)
         np.savez_compressed(
             root / "knowledge.npz",
             codes=CODES,
