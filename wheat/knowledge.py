@@ -13,11 +13,11 @@ from .prepare import NAMES
 
 
 def request(endpoint, body):
-    base = os.environ["WHEAT_API_BASE"].rstrip("/")
+    base = os.environ["https://llm-yah8ow0vqcpyusk2.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"].rstrip("/")
     if not base.startswith("https://"):
         raise ValueError("请使用 HTTPS 服务地址")
     headers = {
-        "Authorization": "Bearer " + os.environ["WHEAT_API_KEY"],
+        "Authorization": "Bearer " + os.environ["sk-ws-H.XXPDRDI.GkXI.MEYCIQDhqpj91VwKeOVwOOchL5Gk9WZe85oCczM4z3gDUsqjAQIhALicwlxsYp8HhXqQNgMLRlE1_7o6A_6uqXO0TNThoUdW"],
         "Content-Type": "application/json",
     }
     req = urllib.request.Request(
@@ -133,7 +133,7 @@ def build(root, stage):
         path = folder / (code + ".json")
         if stage == "generate" and not path.exists():
             body = dict(
-                model=os.environ["WHEAT_CHAT_MODEL"],
+                model=os.environ["qwen-plus"],
                 messages=messages(i),
                 temperature=0,
                 response_format={"type": "json_object"},
@@ -152,7 +152,7 @@ def build(root, stage):
             texts.append(validate(i, entry["note"]))
     print(folder)
     if stage == "embed":
-        model = os.environ["WHEAT_EMBED_MODEL"]
+        model = os.environ["text-embedding-v4"]
         rows = sorted(
             request("embeddings", dict(model=model, input=texts))["data"],
             key=lambda r: r["index"],
