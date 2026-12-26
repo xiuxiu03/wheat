@@ -142,7 +142,6 @@ class Contract(unittest.TestCase):
 
                 # 故意打乱返回顺序，验证程序能够正确排序。
                 return {"data": list(reversed(rows))}
-                }
             i = next(
                 i
                 for i, c in enumerate(CODES)
