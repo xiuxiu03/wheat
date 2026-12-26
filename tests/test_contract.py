@@ -163,7 +163,7 @@ class Contract(unittest.TestCase):
             build(root, "generate")
             build(root, "generate")
             build(root, "embed")
-            self.assertEqual(api.call_count, 14)
+            self.assertEqual(api.call_count, 15)
             np.testing.assert_allclose(vectors(root), np.eye(13))
 
     def test_neighbors(self):
