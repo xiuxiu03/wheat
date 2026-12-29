@@ -81,7 +81,8 @@ def run(root, mode, seed=None, epochs=None, llm=False):
             mode,
             0 if knowledge is None else knowledge.size(1),
         ).to(device)
-        opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=0.0001)
+        opt = torch.optim.AdamW(model.parameters(), lr=lr=0.0003, weight_decay=0.0001)
+        print("实际学习率:", opt.param_groups[0]["lr"], flush=True)
 
         def forward(i, warm=False):
             return model(
