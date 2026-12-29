@@ -2,6 +2,6 @@
   "cutoff": "05-15", "alignment": "daily_v2", "train_end": 2016, "valid_end": 2019,
   "neighbors": 8, "bandwidth_km": 120, "hidden": 48, "heads": 4,
   "dropout": 0.15, "epochs": 100, "patience": 15, "warmup": 5,
-  "lr": 0.0001, "seed": 42, "risk_limits": [0.10, 0.20],
+  "lr": 0.001, "seed": 42, "risk_limits": [0.10, 0.20],
   "permutations": 999
 }
